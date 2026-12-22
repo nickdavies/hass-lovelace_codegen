@@ -28,5 +28,7 @@ jobs:
       # Home Assistant's own test package, versioned with it: this installs
       # Home Assistant 2026.11.2, the version homelab deploys. Move it whenever
       # homelab's does.
-      - run: pip install pytest pytest-homeassistant==2026.11.2
+      # habluetooth: pytest-homeassistant patches its internals but doesn't pin
+      # it. This is the version in Home Assistant's package_constraints.txt.
+      - run: pip install pytest pytest-homeassistant==2026.11.2 habluetooth==7.1.2
       - run: python -m pytest tests/ -v -c tests/pytest.ini

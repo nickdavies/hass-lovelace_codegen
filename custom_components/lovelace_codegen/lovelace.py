@@ -189,6 +189,20 @@ class ButtonCard(Renderable):
         return config
 
 
+class LightCard(Renderable):
+    """One light: a brightness dial round a button that toggles it."""
+
+    def __init__(self, entity: str, name: str | None = None) -> None:
+        self.entity = entity
+        self.name = name
+
+    def render(self) -> DBT:
+        config: dict[str, Any] = {"type": "light", ENTITY: self.entity}
+        if self.name is not None:
+            config[NAME] = self.name
+        return config
+
+
 class EntitiesCard(Renderable):
     def __init__(
         self,
