@@ -15,6 +15,7 @@ from custom_components.lovelace_codegen import (
     GridCard,
     HistoryGraphCard,
     HorizontalStackCard,
+    LightCard,
     MarkdownCard,
     TileCard,
     VerticalStackCard,
@@ -43,6 +44,16 @@ class TestEntitiesCard:
     def test_divider_is_a_row(self) -> None:
         card = EntitiesCard(["light.a", divider(), "light.b"])
         assert card.render()["entities"][1] == {"type": "divider"}
+
+
+class TestLightCard:
+    def test_name_only_when_given(self) -> None:
+        assert LightCard("light.a").render() == {"type": "light", ENTITY: "light.a"}
+        assert LightCard("light.a", name="A").render() == {
+            "type": "light",
+            ENTITY: "light.a",
+            NAME: "A",
+        }
 
 
 class TestHistoryGraphCard:
